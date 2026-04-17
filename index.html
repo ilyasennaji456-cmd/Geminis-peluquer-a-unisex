@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peluquería Géminis Vila-real | Estilo y Elegancia</title>
+    <meta name="description" content="Tu salón de belleza de confianza en Vila-real. Expertos en cortes, color y tratamientos premium.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <style>
+        /* --- VARIABLES DE DISEÑO --- */
+        :root {
+            --oro: #c5a059;
+            --oro-oscuro: #a38241;
+            --negro: #121212;
+            --gris-oscuro: #1e1e1e;
+            --blanco: #ffffff;
+            --seda: #f8f8f8;
+            --transicion: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- RESET Y BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--blanco);
+            color: var(--negro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; transition: var(--transicion); }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transicion);
+        }
+
+        header.scrolled {
+            background: rgba(18, 18, 18, 0.95);
+            padding: 12px 5%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        header.scrolled .logo, header.scrolled nav a {
+            color: var(--blanco);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--negro);
+            letter-spacing: 1px;
+        }
+
+        .logo span { color: var(--oro); }
+
+        nav ul { display: flex; gap: 30px; }
+        nav a { font-weight: 400; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        nav a:hover { color: var(--oro) !important; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--blanco);
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; font-weight: 300; letter-spacing: 2px; }
+
+        .btn-gold {
+            background: var(--oro);
+            color: var(--blanco);
+            padding: 15px 40px;
+            border-radius: 0;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transicion);
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-gold:hover {
+            background: var(--blanco);
+            color: var(--negro);
+            transform: translateY(-3px);
+        }
+
+        /* --- SERVICIOS --- */
+        section { padding: 100px 10%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; position: relative; display: inline-block; padding-bottom: 15px; }
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--oro);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--seda);
+            padding: 40px;
+            text-align: center;
+            transition: var(--transicion);
+            border-bottom: 3px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: var(--blanco);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            border-bottom: 3px solid var(--oro);
+        }
+
+        .service-card i { font-size: 2.5rem; color: var(--oro); margin-bottom: 20px; }
+
+        /* --- PRECIOS --- */
+        .pricing { background: var(--negro); color: var(--blanco); }
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #444;
+            padding-bottom: 5px;
+        }
+        .price-item span:last-child { color: var(--oro); font-weight: 600; }
+
+        /* --- GALERÍA --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            grid-auto-rows: 250px;
+            gap: 15px;
+        }
+        .gallery-item { overflow: hidden; position: relative; }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transicion);
+            filter: grayscale(40%);
+        }
+        .gallery-item:hover img { transform: scale(1.1); filter: grayscale(0%); }
+
+        /* --- RESERVAS --- */
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: var(--blanco);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .booking-form { padding: 50px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            outline: none;
+            font-family: inherit;
+        }
+        input:focus { border-color: var(--oro); }
+
+        .map-container { min-height: 400px; background: #eee; }
+
+        /* --- WHATSAPP FLOAT --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: var(--transicion);
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--negro);
+            color: var(--blanco);
+            padding: 60px 10%;
+            text-align: center;
+        }
+        .social-links { margin: 20px 0; }
+        .social-links a { font-size: 1.5rem; margin: 0 15px; color: var(--oro); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { display: none; }
+            .booking-container { grid-template-columns: 1fr; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/34000000000" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header id="header">
+        <div class="logo">GÉMINIS <span>VILA-REAL</span></div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#precios">Precios</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#reserva">Reserva</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div data-aos="fade-up">
+            <p>BIENVENIDO A LA EXCELENCIA</p>
+            <h1>Tu estilo, nuestra pasión</h1>
+            <a href="#reserva" class="btn-gold">Reservar Cita</a>
+        </div>
+    </section>
+
+    <section id="servicios">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Nuestros Servicios</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-cut"></i>
+                <h3>Corte Estilizado</h3>
+                <p>Diseños personalizados que realzan tus facciones y personalidad.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-brush"></i>
+                <h3>Color y Mechas</h3>
+                <p>Técnicas avanzadas de Balayage, Babylights y coloración orgánica.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-magic"></i>
+                <h3>Tratamientos</h3>
+                <p>Hidratación profunda y reconstrucción capilar con productos premium.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                <i class="fas fa-chair"></i>
+                <h3>Barbería</h3>
+                <p>Cuidado tradicional de barba y corte caballero en ambiente exclusivo.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="precios">
+        <div class="section-title" data-aos="fade-up">
+            <h2 style="color: white;">Carta de Servicios</h2>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;" data-aos="fade-up">
+            <div class="price-item"><span>Corte Mujer</span><span>25€</span></div>
+            <div class="price-item"><span>Corte Caballero</span><span>15€</span></div>
+            <div class="price-item"><span>Color Completo</span><span>desde 35€</span></div>
+            <div class="price-item"><span>Mechas Balayage</span><span>desde 60€</span></div>
+            <div class="price-item"><span>Tratamiento Keratina</span><span>desde 80€</span></div>
+            <div class="price-item"><span>Peinado Evento</span><span>30€</span></div>
+        </div>
+    </section>
+
+    <section id="galeria">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Galería de Estilos</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=500&q=80" alt="Corte"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=500&q=80" alt="Color"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=500&q=80" alt="Peinado"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1622286332618-f2803baf75ad?auto=format&fit=crop&w=500&q=80" alt="Barbería"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=500&q=80" alt="Salón"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=500&q=80" alt="Maquillaje"></div>
+        </div>
+    </section>
+
+    <section id="reserva">
+        <div class="booking-container" data-aos="zoom-in">
+            <div class="booking-form">
+                <h2 style="margin-bottom: 20px;">Reserva tu Cita</h2>
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" placeholder="600 000 000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Servicio</label>
+                        <select>
+                            <option>Corte de pelo</option>
+                            <option>Color / Mechas</option>
+                            <option>Tratamiento</option>
+                            <option>Barbería</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha deseada</label>
+                        <input type="date" required>
+                    </div>
+                    <button type="submit" class="btn-gold" style="width: 100%;">Solicitar Cita</button>
+                </form>
+            </div>
+            <div class="map-container" id="contacto">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12196.483984534723!2d-0.1068832!3d39.9372224!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6000969c362935%3A0x633513361414704!2sVila-real%2C%20Castell%C3%B3n!5e0!3m2!1ses!2ses!4v1690000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo" style="color: white; margin-bottom: 20px;">GÉMINIS</div>
+        <p>Calle Mayor, Vila-real, Castellón</p>
+        <p>Telf: +34 964 00 00 00</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+        <p style="font-size: 0.8rem; opacity: 0.6; margin-top: 20px;">&copy; 2024 Peluquería Géminis. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        // Inicializar Animaciones
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Efecto scroll en Header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Manejo de Formulario (Simulación)
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias! Hemos recibido tu solicitud. Nos pondremos en contacto contigo pronto para confirmar la hora.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
